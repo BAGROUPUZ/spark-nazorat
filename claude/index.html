@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;script-src 'unsafe-inline';img-src data:;connect-src 'self'">
+<title>Claude va Spark Plus</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:#1a46a6;color:#fff;font:17px/1.5 system-ui,sans-serif}
+form{width:100%;max-width:360px;display:grid;gap:12px}h1{font-size:30px;line-height:1.1;margin:0}
+input[type=password]{min-height:52px;border:0;border-radius:10px;padding:0 14px;font-size:18px;background:#fff;color:#0e1b3a}
+button{min-height:52px;border:0;border-radius:10px;background:#ff7a1a;color:#1c0d00;font:inherit;font-weight:800;cursor:pointer}
+label{display:flex;gap:10px;align-items:center;min-height:44px}label input{width:22px;height:22px}p{margin:0;min-height:24px;font-weight:600}</style></head><body>
+<form id="f"><h1>Claude va Spark Plus</h1><input type="password" id="pw" placeholder="Parol" aria-label="Parol" autocomplete="current-password"><label><input type="checkbox" id="rem">Shu telefonda eslab qolsin</label><button>Kirish</button><p id="gm" role="status"></p></form>
+<script>{
+const g=i=>document.getElementById(i);
+const och=async pw=>{const r=await fetch('data.bin?'+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer()),
+ k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),
+ a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},k,{name:'AES-GCM',length:256},false,['decrypt']),
+ z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},a,b.slice(28));
+ return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text()};
+const kir=async(pw,rem,silent)=>{g('gm').textContent='Ochilmoqda…';try{const h=await och(pw);if(rem)try{localStorage.setItem('p',pw)}catch{}document.open();document.write(h);document.close()
+ }catch(e){g('gm').textContent=e.name==='OperationError'?(silent?'':"Parol noto'g'ri."):"Ochilmadi. Internetni tekshiring."}};
+g('f').onsubmit=e=>{e.preventDefault();const pw=g('pw').value.trim();if(pw)kir(pw,g('rem').checked)};
+let s;try{s=localStorage.getItem('p')}catch{}if(s)kir(s,0,1)
+}</script></body></html>
